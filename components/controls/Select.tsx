@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import classes from './Control.module.css';
 import { ChevronDown } from 'lucide-react';
+import { useClickOutside } from '../../hooks/useClickOutside';
 
 type SelectProps = {
     label:string,
@@ -31,9 +32,10 @@ export default function Select({
         onChange(value);
         setIsOpen(false);
     }
-
+    const dropdownRef = useRef<HTMLDivElement>(null);
+    useClickOutside(dropdownRef, () => setIsOpen(false), isOpen);
     return (
-        <div className={`control ${classes.selectControl}`}>
+        <div className={`control ${classes.selectControl}`} ref={dropdownRef}>
                 <label>
                     {label}
                 </label>
